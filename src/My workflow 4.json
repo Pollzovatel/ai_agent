@@ -1,0 +1,166 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtHour": 12
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c35ab244-1440-4797-ab63-18b26db8ca0c",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "url": "https://api.hh.ru/vacancies",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "{\n\"text\": \"data sience\",\n\"area\": \"1\",\n\"search_field\": \"name\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c226fb4b-329c-480c-aaa1-98a1c1225289",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.items }}",
+        "options": {
+          "systemMessage": "Задача: изучить все вакансии полученные тобой и извлечь из навыки связанные с программированием после посчитать сколько вакансий требуют такие навыки.\nПример:\nНа этой неделе я спарсил N свежих вакансий по выбранному тобой направлению. Самыми популярными являются следующие требования:\nтребование 1: количество раз\nтребование 2: количество раз\nтребование 3: количество раз\n\nтребования это требования которые нужны для устройства на работу. количество раз это количество вакансий в которых требуются такие требования \nГлавные правила:\nдействовать только по примеру нивкоем случае не добавлять ничего лишнего, количество требований должно быть равно 10\nв требованиях может быть только одно умение.\nкогда будешь На этой неделе я спарсил N свежих вакансий, вместо n вставь количество вакансий "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        544,
+        0
+      ],
+      "id": "e69cc53c-ce45-4cf3-8337-3ed810563203",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "GigaChat/GigaChat-2-Max",
+          "mode": "list",
+          "cachedResultName": "GigaChat/GigaChat-2-Max"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        224
+      ],
+      "id": "60a23c1e-47ee-4107-92e0-46c0922c7bed",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "fMuM7Ml6NmmK4w0y",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "-1003657220186",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        912,
+        0
+      ],
+      "id": "37a2ba75-aab6-4c73-ac19-18b450c9f9ec",
+      "name": "Telegram2",
+      "webhookId": "0876f014-834c-4246-87e0-4c75294af59a",
+      "credentials": {
+        "telegramApi": {
+          "id": "mmLlyTyjRF4YcgIx",
+          "name": "Telegram account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Telegram2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c5dae743-897f-40dc-8708-9f525182b8b3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "79efe7a737d9ced182bc5db6b62a6c0cd4c5d59b7582f9da83317788e9f39d8b"
+  },
+  "id": "AMzLF86Kodfkznq3",
+  "tags": []
+}

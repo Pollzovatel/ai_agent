@@ -1,0 +1,523 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://fetchrss.com/feed/1vWJqu6NABEp1vWJtzD6f9yM.rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        3264,
+        -448
+      ],
+      "id": "46f8a31e-a934-4ff7-bea5-89ed1ca49113",
+      "name": "1"
+    },
+    {
+      "parameters": {
+        "chatId": "-1003657220186",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "message_thread_id": 0
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4704,
+        -320
+      ],
+      "id": "014b8369-b9d5-41af-a34c-17c12da25654",
+      "name": "Telegram1",
+      "webhookId": "ff364ba2-4339-44ab-a5da-a918dc5bab69",
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "mmLlyTyjRF4YcgIx",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://fetchrss.com/feed/1vWJqu6NABEp1vWJsQ09W6Hz.rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        3264,
+        -304
+      ],
+      "id": "925b3a11-ab89-4c51-962c-d6b709e30a79",
+      "name": "RSS Read"
+    },
+    {
+      "parameters": {
+        "url": "https://fetchrss.com/feed/1vWJqu6NABEp1vWKhR8lcDCc.rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        3264,
+        -160
+      ],
+      "id": "e3c3aea3-e935-4f81-8d4c-0c0404c82ae1",
+      "name": "RSS Read1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4692abeb-e2d6-473c-afc1-5b2a1b3eda98",
+              "name": "title",
+              "value": "=BA TEAM | О бизнес-анализе\nпост {{ $json.myNewField }}:  {{ $json.title }}\n{{ $json.link }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3600,
+        -448
+      ],
+      "id": "649cc220-8cd9-4c92-ac3b-b71d944cf295",
+      "name": "Edit Fields2",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 14
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        3008,
+        -304
+      ],
+      "id": "e493cb6f-a3da-4ede-b262-7ff9bef6a42f",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "for (const [index, item] of $input.all().entries()) {\n  item.json.myNewField = index + 1; \n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3440,
+        -448
+      ],
+      "id": "98a239fa-ea7c-4500-a00a-f318c6c9be29",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "jsCode": "for (const [index, item] of $input.all().entries()) {\n  item.json.myNewField = index + 1; \n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3440,
+        -304
+      ],
+      "id": "07b28354-5972-4783-bf80-de225ae6c1a8",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "jsCode": "for (const [index, item] of $input.all().entries()) {\n  item.json.myNewField = index + 1; \n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3440,
+        -160
+      ],
+      "id": "977473d7-03fe-416b-949f-4638cb7861ba",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.title }}",
+        "options": {
+          "systemMessage": "ты обработчик данных.\nтвоя основная задача обработать  все входные данные и сделать краткое описание;\n\nв ответе должно быть около 2-3 предложений и при этом информативным;\nвсе что похоже на ссылку или является ссылкой удалить;\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        4048,
+        -320
+      ],
+      "id": "13bce1e9-0398-469a-956e-c8a692b8d887",
+      "name": "AI Agent2",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "GigaChat/GigaChat-2-Max",
+          "mode": "list",
+          "cachedResultName": "GigaChat/GigaChat-2-Max"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        4160,
+        -64
+      ],
+      "id": "86ba5c10-6706-473a-962d-0887c4d764f0",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "fMuM7Ml6NmmK4w0y",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4692abeb-e2d6-473c-afc1-5b2a1b3eda98",
+              "name": "title",
+              "value": "=Бизнес и Аналитика\nпост {{ $json.myNewField }}:  {{ $json.title }}\n{{ $('Code1').item.json.link }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3600,
+        -304
+      ],
+      "id": "e472cb0c-aee8-4212-8e19-be24a132649c",
+      "name": "Edit Fields",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4692abeb-e2d6-473c-afc1-5b2a1b3eda98",
+              "name": "title",
+              "value": "=Business | System analyst\nпост {{ $json.myNewField }}:  {{ $json.title }}\n{{ $('Code2').item.json.link }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3600,
+        -160
+      ],
+      "id": "aa641302-8461-43d9-8345-1de18c698d65",
+      "name": "Edit Fields3",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        3824,
+        -336
+      ],
+      "id": "fc516d78-3d90-40e1-92c4-84586abcbc8d",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Сделай общее саммари о постах в одном абзаце из старых запросов",
+        "options": {
+          "systemMessage": "ты обработчик данных.\nтвоя основная задача обработать  все входные данные и сделать краткое описание;\n\nв ответе должно быть около 2-3 предложений и при этом информативным;\nвсе что похоже на ссылку или является ссылкой удалить;\nне обращай внимания что нет входящих данных просто используй все из памяти"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        4320,
+        -320
+      ],
+      "id": "9dcbb287-5a69-4b59-a648-b74bfd0564c1",
+      "name": "AI Agent3",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "url": "https://api.telegram.org/bot8594660141:AAGS99FbwIgcfMpD1s8fmc7M_Goc1AhBmg8/sendMessage",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "chat_id",
+              "value": "=-1003657220186"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.title }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4128,
+        -480
+      ],
+      "id": "4e944446-7749-4f38-8220-5c4d321d0474",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Schedule Trigger').item.json['Day of month'] }}",
+        "contextWindowLength": 3
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        4384,
+        -64
+      ],
+      "id": "dd04cc89-2571-4c78-983b-fcdfe7c3fd7b",
+      "name": "Simple Memory1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "1": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read1": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "RSS Read",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "AI Agent3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent3": {
+      "main": [
+        [
+          {
+            "node": "Telegram1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "AI Agent3",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4af56cbb-f9cf-4484-983b-61b378cd2461",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "79efe7a737d9ced182bc5db6b62a6c0cd4c5d59b7582f9da83317788e9f39d8b"
+  },
+  "id": "ZhiiXQopOUJhezWJ",
+  "tags": []
+}
